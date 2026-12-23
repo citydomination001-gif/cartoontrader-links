@@ -150,7 +150,7 @@
   .row:hover .go { transform: rotate(8deg) scale(1.08); }
 
   .row--ig { --brand: #E1306C; --tint: rgba(225,48,108,.085); --ring: linear-gradient(135deg, #833AB4 0%, #E1306C 52%, #F77737 100%); }
-  .row--tiktok { --brand: #17120F; --tint: rgba(37,244,238,.13); --ring: linear-gradient(135deg, #25F4EE 0%, #25F4EE 38%, #FE2C55 100%); }
+  .row--tiktok { --brand: linear-gradient(135deg, #25F4EE 0%, #25F4EE 38%, #FE2C55 100%); --tint: rgba(37,244,238,.13); --ring: linear-gradient(135deg, #25F4EE 0%, #25F4EE 38%, #FE2C55 100%); }
   .row--youtube { --brand: #FF2D2D; --tint: rgba(255,45,45,.075); --ring: linear-gradient(135deg, #FF6B4A 0%, #FF2D2D 100%); }
   .row--x { --brand: #181411; --tint: rgba(24,20,17,.065); --ring: linear-gradient(135deg, #5A4A3E 0%, #181411 100%); }
 
@@ -161,7 +161,7 @@
     font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
     color: #604838; background: rgba(255,253,248,.72);
   }
-  .micro { margin: 0; font-size: 9.5px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--dim); }
+  .micro { margin: 0; font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
 
   .sheet { position: fixed; inset: 0; z-index: 30; display: grid; place-items: end center; padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); }
   .sheet[hidden] { display: none; }
