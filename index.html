@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartoon Trader — Tap a shirt. Pick a channel.</title>
+<meta name="description" content="Cartoon Trader: 60-second trading lessons, honest numbers. Pick a shirt, pick a channel.">
+<meta name="theme-color" content="#070A0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23B7F34A'/%3E%3Crect x='18' y='21' width='9' height='25' rx='2' fill='%23070A0F'/%3E%3Crect x='37' y='14' width='9' height='36' rx='2' fill='%23070A0F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070A0F;
+    --ink: #F4F7FB;
+    --muted: #9AA6B8;
+    --dim: #5F6C80;
+    --lime: #B7F34A;
+    --line: rgba(255,255,255,.09);
+    --display: 'Archivo Black', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+    --body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    color: var(--ink);
+    font-family: var(--body);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+    background:
+      radial-gradient(820px 480px at 50% -12%, rgba(183,243,74,.15), transparent 62%),
+      radial-gradient(620px 480px at 112% 24%, rgba(225,48,108,.10), transparent 65%),
+      radial-gradient(600px 480px at -15% 65%, rgba(37,244,238,.07), transparent 65%),
+      var(--bg);
+  }
+  .bg-chart {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none; opacity: .5;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.9) 0%, rgba(0,0,0,.55) 45%, transparent 92%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,.9) 0%, rgba(0,0,0,.55) 45%, transparent 92%);
+  }
+  .shell {
+    position: relative; z-index: 1;
+    width: min(100%, 560px);
+    margin: 0 auto;
+    padding: 22px 18px calc(30px + env(safe-area-inset-bottom));
+  }
+  .demo-pill {
+    display: flex; align-items: center; gap: 7px;
+    width: max-content; margin: 0 auto 24px;
+    padding: 7px 12px; border-radius: 999px;
+    background: var(--lime); color: #070A0F;
+    font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+    box-shadow: 0 0 0 4px rgba(183,243,74,.12), 0 8px 24px -8px rgba(183,243,74,.45);
+  }
+  .demo-pill .sep { opacity: .55; }
+  .hero { text-align: center; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 11px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--lime);
+  }
+  .brand-mark {
+    position: relative; width: 21px; height: 21px; flex: none;
+    border-radius: 6px; background: var(--lime);
+    box-shadow: 0 0 20px rgba(183,243,74,.32);
+  }
+  .brand-mark::before, .brand-mark::after { content: ""; position: absolute; border-radius: 1.5px; background: #070A0F; }
+  .brand-mark::before { width: 4px; height: 11px; left: 5px; top: 5px; }
+  .brand-mark::after { width: 4px; height: 15px; left: 12px; top: 3px; }
+  h1 {
+    margin: 15px 0 13px;
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(42px, 11.3vw, 58px);
+    line-height: .94; letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  h1 span { color: var(--lime); }
+  .tagline {
+    max-width: 370px; margin: 0 auto;
+    font-size: 14.5px; line-height: 1.55; color: var(--muted);
+    text-wrap: balance;
+  }
+  .tagline strong { color: var(--ink); font-weight: 700; }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px; margin-top: 24px;
+  }
+  .shirt {
+    --glow: rgba(255,255,255,.2);
+    --brand: #F4F7FB;
+    --brand-ink: #070A0F;
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    min-width: 0; aspect-ratio: 0.78;
+    border-radius: 27px; border: 1px solid var(--line);
+    text-decoration: none; color: var(--ink);
+    background:
+      radial-gradient(115% 70% at 50% 16%, var(--glow), transparent 64%),
+      linear-gradient(155deg, #171F2B 0%, #0D131C 54%, #090D14 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 22px 44px -24px rgba(0,0,0,.95);
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s;
+  }
+  .shirt::after {
+    content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none;
+    background: radial-gradient(85% 52% at 50% 8%, var(--glow), transparent 70%);
+    opacity: .55; filter: blur(6px);
+  }
+  .shirt img {
+    position: absolute; z-index: 1; left: 50%; top: 50%;
+    width: 108%; height: 108%; max-width: none;
+    object-fit: contain; pointer-events: none;
+    transform: translate(-50%, -54%);
+    filter: drop-shadow(0 12px 16px rgba(0,0,0,.5));
+    transition: transform .38s cubic-bezier(.2,.8,.2,1);
+  }
+  .shirt:hover { transform: translateY(-5px); border-color: rgba(255,255,255,.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 26px 48px -22px var(--glow); }
+  .shirt:hover img { transform: translate(-50%, -56.5%) scale(1.035); }
+  .shirt:active { transform: translateY(-1px) scale(.985); }
+  .shirt:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+  .shirt .label {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: space-between; gap: 7px;
+    padding: 46px 12px 12px 14px;
+    background: linear-gradient(180deg, transparent 0%, rgba(5,8,13,.78) 46%, rgba(5,8,13,.98) 100%);
+  }
+  .platform {
+    display: block; font-family: var(--display); font-weight: 400;
+    font-size: clamp(16px, 4.5vw, 21px); line-height: 1; letter-spacing: -.01em;
+  }
+  .handle { display: block; margin-top: 5px; font-size: 10.5px; font-weight: 600; letter-spacing: .02em; color: #92A0B4; }
+  .go {
+    flex: none; width: 31px; height: 31px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--brand); color: var(--brand-ink);
+    box-shadow: 0 0 22px var(--glow);
+    transition: transform .28s cubic-bezier(.2,.8,.2,1);
+  }
+  .go svg { width: 15px; height: 15px; display: block; }
+  .shirt:hover .go { transform: rotate(8deg) scale(1.09); }
+  .shirt--ig { --glow: rgba(225,48,108,.46); --brand: linear-gradient(135deg, #833AB4 0%, #E1306C 52%, #F77737 100%); --brand-ink: #fff; }
+  .shirt--tiktok { --glow: rgba(37,244,238,.30); --brand: linear-gradient(135deg, #25F4EE 0%, #25F4EE 45%, #FE2C55 100%); --brand-ink: #070A0F; }
+  .shirt--youtube { --glow: rgba(255,45,45,.44); --brand: #FF2D2D; --brand-ink: #fff; }
+  .shirt--x { --glow: rgba(255,255,255,.25); --brand: #F4F7FB; --brand-ink: #070A0F; }
+
+  .foot { margin-top: 24px; text-align: center; }
+  .disclaimer {
+    display: inline-block; margin: 0 0 12px; padding: 8px 15px;
+    border: 1px solid var(--line); border-radius: 999px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: #D6DEEA; background: rgba(255,255,255,.025);
+  }
+  .micro { margin: 0; font-size: 9.5px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--dim); }
+
+  .sheet { position: fixed; inset: 0; z-index: 30; display: grid; place-items: end center; padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); }
+  .sheet[hidden] { display: none; }
+  .sheet-backdrop { position: absolute; inset: 0; background: rgba(2,4,8,.74); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); animation: fade .22s ease both; }
+  .sheet-card {
+    position: relative; width: min(100%, 440px);
+    padding: 24px 21px 20px; border-radius: 27px;
+    border: 1px solid rgba(255,255,255,.13);
+    background: linear-gradient(160deg, #171E2A 0%, #0E141D 100%);
+    box-shadow: 0 34px 90px rgba(0,0,0,.65);
+    animation: rise .3s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .sheet-kicker { font-size: 10px; font-weight: 800; letter-spacing: .18em; color: var(--lime); }
+  .sheet-card h2 { margin: 10px 0 8px; font-family: var(--display); font-size: 36px; line-height: 1; font-weight: 400; letter-spacing: -.025em; }
+  .sheet-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .sheet-card p strong { color: var(--ink); }
+  .sheet-url {
+    margin-top: 16px; padding: 13px 14px; border-radius: 14px;
+    border: 1px dashed rgba(255,255,255,.19); background: #080C12;
+    font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+    font-size: 13px; color: var(--lime); overflow-wrap: anywhere;
+  }
+  .sheet-btn {
+    margin-top: 17px; width: 100%; border: 0; border-radius: 16px;
+    padding: 15px 18px; background: var(--ink); color: #070A0F;
+    font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+  }
+  .sheet-btn:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @media (min-width: 480px) {
+    .grid { gap: 16px; }
+    .shell { padding-left: 24px; padding-right: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="bg-chart" aria-hidden="true" width="100%" height="100%">
+  <defs>
+    <pattern id="candles" width="176" height="264" patternUnits="userSpaceOnUse">
+      <g stroke-width="1.4">
+        <line x1="28" y1="58" x2="28" y2="150" stroke="#B7F34A" stroke-opacity=".22"/><rect x="23" y="84" width="10" height="40" rx="2" fill="#B7F34A" fill-opacity=".17"/>
+        <line x1="60" y1="94" x2="60" y2="190" stroke="#FF5A5F" stroke-opacity=".22"/><rect x="55" y="118" width="10" height="42" rx="2" fill="#FF5A5F" fill-opacity=".16"/>
+        <line x1="92" y1="36" x2="92" y2="128" stroke="#B7F34A" stroke-opacity=".20"/><rect x="87" y="60" width="10" height="38" rx="2" fill="#B7F34A" fill-opacity=".14"/>
+        <line x1="124" y1="110" x2="124" y2="222" stroke="#FF5A5F" stroke-opacity=".20"/><rect x="119" y="150" width="10" height="48" rx="2" fill="#FF5A5F" fill-opacity=".14"/>
+        <line x1="156" y1="76" x2="156" y2="178" stroke="#B7F34A" stroke-opacity=".18"/><rect x="151" y="102" width="10" height="44" rx="2" fill="#B7F34A" fill-opacity=".12"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#candles)"/>
+</svg>
+
+<main class="shell">
+  <div class="demo-pill"><span>Demo build</span><span class="sep">·</span><span>ψεύτικα links</span></div>
+
+  <header class="hero">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Cartoon Trader</div>
+    <h1>Tap a shirt.<br><span>Pick a channel.</span></h1>
+    <p class="tagline">Cartoon trader. <strong>100&nbsp;€ experiment</strong>, 1% risk per trade. 60-second lessons, honest numbers.</p>
+  </header>
+
+  <section class="grid" aria-label="Cartoon Trader channels">
+
+    <a class="shirt shirt--ig" href="https://www.instagram.com/" data-platform="Instagram" data-handle="@cartoontrader" data-url="instagram.com/cartoontrader" aria-label="Instagram — @cartoontrader">
+      <img src="assets/ig.webp" width="720" height="960" alt="Cartoon Trader wearing an Instagram t-shirt">
+      <span class="label">
+        <span><span class="platform">Instagram</span><span class="handle">@cartoontrader</span></span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </span>
+    </a>
+
+    <a class="shirt shirt--tiktok" href="https://www.tiktok.com/" data-platform="TikTok" data-handle="@cartoontrader" data-url="tiktok.com/@cartoontrader" aria-label="TikTok — @cartoontrader">
+      <img src="assets/tiktok.webp" width="720" height="960" alt="Cartoon Trader wearing a TikTok t-shirt">
+      <span class="label">
+        <span><span class="platform">TikTok</span><span class="handle">@cartoontrader</span></span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </span>
+    </a>
+
+    <a class="shirt shirt--youtube" href="https://www.youtube.com/" data-platform="YouTube" data-handle="@cartoontrader" data-url="youtube.com/@cartoontrader" aria-label="YouTube — @cartoontrader">
+      <img src="assets/youtube.webp" width="720" height="960" alt="Cartoon Trader wearing a YouTube t-shirt">
+      <span class="label">
+        <span><span class="platform">YouTube</span><span class="handle">@cartoontrader</span></span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </span>
+    </a>
+
+    <a class="shirt shirt--x" href="https://x.com/" data-platform="X" data-handle="@cartoontrader" data-url="x.com/cartoontrader" aria-label="X — @cartoontrader">
+      <img src="assets/x.webp" width="720" height="960" alt="Cartoon Trader wearing an X t-shirt">
+      <span class="label">
+        <span><span class="platform">X</span><span class="handle">@cartoontrader</span></span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </span>
+    </a>
+
+  </section>
+
+  <footer class="foot">
+    <div class="disclaimer">Education, not advice.</div>
+    <p class="micro">Cartoon Trader · 60-second lessons · honest numbers</p>
+  </footer>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-kicker">DEMO · ΔΟΚΙΜΑΣΤΙΚΟ</div>
+    <h2 id="sheetTitle">Instagram</h2>
+    <p id="sheetText">Στην κανονική σελίδα, αυτό το κουμπί θα ανοίγει το προφίλ <strong>@cartoontrader</strong>.</p>
+    <div class="sheet-url" id="sheetUrl">instagram.com/cartoontrader</div>
+    <button class="sheet-btn" type="button" data-close>Το είδα</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var sheet = document.getElementById('sheet');
+  var titleEl = document.getElementById('sheetTitle');
+  var urlEl = document.getElementById('sheetUrl');
+  var lastFocus = null;
+
+  function openSheet(link) {
+    lastFocus = link;
+    titleEl.textContent = link.dataset.platform;
+    urlEl.textContent = link.dataset.url;
+    sheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+    sheet.querySelector('.sheet-btn').focus();
+  }
+  function closeSheet() {
+    sheet.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.querySelectorAll('a.shirt').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      openSheet(link);
+    });
+  });
+  sheet.querySelectorAll('[data-close]').forEach(function (el) {
+    el.addEventListener('click', closeSheet);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !sheet.hidden) closeSheet();
+  });
+})();
+</script>
+</body>
+</html>
